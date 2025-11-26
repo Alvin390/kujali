@@ -12,13 +12,16 @@
       </kujali-finance-search-header-card>
     </kujali-finance-toolbar>
 
-    <div *ngIf="showFilter" class="filter-section">
+    <!-- Updated to use signal() call instead of direct property access -->
+    <div *ngIf="showFilter()" class="filter-section">
       <!-- <kujali-invoices-filter (filterChanged)='fieldsFilter($event)'>
 			</kujali-invoices-filter> -->
     </div>
 
     <div class="table-container">
-      <app-budget-table [budgets$]="allBudgets$"></app-budget-table>
+      <!-- Updated to pass signal value instead of observable -->
+      <!-- Calls allBudgets() to get current computed value -->
+      <app-budget-table [budgets$]="allBudgets()"></app-budget-table>
     </div>
   </div>
 </app-page>
